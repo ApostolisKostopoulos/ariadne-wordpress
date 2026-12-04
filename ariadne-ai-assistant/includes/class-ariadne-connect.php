@@ -58,7 +58,7 @@ class Ariadne_Connect {
 	}
 
 	/**
-	 * Step 1 to 3: makes state and verifier, keeps them 10 minutes, sends the browser to the
+	 * Step 1 to 3: makes state and verifier, keeps them 30 minutes, sends the browser to the
 	 * Connect page of the Ariadne dashboard.
 	 */
 	public static function start() {
@@ -75,12 +75,14 @@ class Ariadne_Connect {
 				'state'    => $state,
 				'verifier' => $verifier,
 			),
-			10 * MINUTE_IN_SECONDS
+			// 30 minutes, as long as the Connect page keeps a link while a new owner signs up and
+			// confirms their email; the code itself still lives 5 minutes.
+			30 * MINUTE_IN_SECONDS
 		);
 
 		$args = array(
 			'site_url'  => rawurlencode( home_url() ),
-			'return'    => rawurlencode( admin_url( 'admin-post.php' ) ),
+			'return'    => rawurlencode( self::return_url() ),
 			'state'     => rawurlencode( $state ),
 			'challenge' => rawurlencode( self::challenge( $verifier ) ),
 			'woo'       => class_exists( 'WooCommerce' ) ? '1' : '0',
@@ -93,6 +95,24 @@ class Ariadne_Connect {
 		// phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- our own Connect page, a fixed address; wp_safe_redirect() would refuse its host.
 		wp_redirect( add_query_arg( $args, ariadne_app_url() . '/connect/wordpress' ) );
 		exit;
+	}
+
+	/**
+	 * Where the Connect page sends the browser back: admin-post.php, with no query.
+	 *
+	 * admin_url() picks http or https from is_ssl(), which is false behind a proxy that ends
+	 * TLS in front of WordPress (Cloudflare "Flexible", many shared hosts) even when the site
+	 * itself is https. The API refuses an http return address for an https site, so the return
+	 * takes https whenever home_url() is https: such a site answers on https.
+	 *
+	 * @return string
+	 */
+	public static function return_url() {
+		$url = admin_url( 'admin-post.php' );
+		if ( 'https' === wp_parse_url( home_url(), PHP_URL_SCHEME ) ) {
+			$url = set_url_scheme( $url, 'https' );
+		}
+		return $url;
 	}
 
 	/**

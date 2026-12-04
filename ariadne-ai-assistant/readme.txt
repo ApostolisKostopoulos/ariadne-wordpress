@@ -3,7 +3,7 @@ Tags: ai chatbot, chatbot, woocommerce, customer support, live chat
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,11 @@ Ariadne's [Terms of service](https://ariadnebot.com/terms/) and [Privacy policy]
 
 == Changelog ==
 
+= 1.0.2 =
+* Fixed: "Connect to Ariadne" now works on https sites behind a proxy or CDN that ends HTTPS in front of WordPress (for example Cloudflare). WordPress gave an http return address there, which Ariadne refused, so the site had to be connected with a site key pasted by hand.
+* A Connect started while signed out of Ariadne now waits 30 minutes instead of 10, enough to create an account and confirm the email.
+* The chat script now loads in the page's <head>, still async, so the chat button shows sooner and never slows the page down.
+
 = 1.0.1 =
 * The plugin is now called "Ariadne AI Assistant" (wordpress.org does not allow "WordPress" in a plugin's name).
 * The hint under "Paste a site key by hand" now points to Settings › Site in the Ariadne dashboard, where the key has its copy button.
@@ -85,6 +90,9 @@ Ariadne's [Terms of service](https://ariadnebot.com/terms/) and [Privacy policy]
 * First release: Connect with one click, the chat on the front end with the opt-outs for speed plugins, Disconnect, an on/off switch, a site key field for sites that cannot use Connect, and a Greek translation.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+"Connect to Ariadne" works on https sites behind Cloudflare or a similar proxy, and the chat loads earlier on every page.
 
 = 1.0.1 =
 The new name, "Ariadne AI Assistant". Your settings and connection stay as they are.

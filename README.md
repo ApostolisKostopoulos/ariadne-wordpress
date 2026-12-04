@@ -33,6 +33,16 @@ You need Docker Desktop and a local copy of the Ariadne service (its API on port
 
 `docker compose down` stops it; `docker compose down -v` also deletes the local site.
 
+## Tests
+
+`tests/run.php` holds the checks that need a running WordPress: the Connect return address passes the API's rules (also on an https site behind a proxy, where `is_ssl()` is false), and the loader prints once, in `<head>`, async. With the local WordPress up:
+
+```bash
+docker compose run --rm cli wp eval-file /tests/run.php
+```
+
+(In Git Bash, prefix `MSYS_NO_PATHCONV=1`.) It writes nothing to the database and exits 1 on a failure.
+
 ## Building
 
 - `bin/build-mo.sh` builds the `.mo` files from the `.po` files with `msgfmt` (GNU gettext; Git Bash on Windows has it).

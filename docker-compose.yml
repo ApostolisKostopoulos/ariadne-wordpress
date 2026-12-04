@@ -55,7 +55,12 @@ services:
       <<: *db-env
     extra_hosts:
       - 'host.docker.internal:host-gateway'
-    volumes: *site-volumes
+    volumes:
+      - wordpress:/var/www/html
+      - ./ariadne-ai-assistant:/var/www/html/wp-content/plugins/ariadne-ai-assistant
+      - ./dev/mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      # The checks that need WordPress: wp eval-file /tests/run.php (README).
+      - ./tests:/tests:ro
 
 volumes:
   db:

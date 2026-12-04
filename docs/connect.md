@@ -17,7 +17,7 @@ Copied from the Connect contract in the private Ariadne repository, `docs/plan/c
 WordPress admin                      Dashboard (browser)                         API
 1 Connect button
   makes state + verifier,
-  keeps them 10 min
+  keeps them 30 min
 2 redirect  ───────────────────────► /admin/connect/wordpress?site_url&return&state&challenge&woo&name
                                      3 signed out → log in or sign up, come back
                                      4 lookup: which of my sites has this host? ─► POST /v1/connect/wordpress/lookup
@@ -57,7 +57,7 @@ A redirect to `{APP_URL}/connect/wordpress`, each value through `rawurlencode`:
 | Parameter | Value |
 |---|---|
 | `site_url` | `home_url()` |
-| `return` | `admin_url('admin-post.php')` (no query: the API refuses one) |
+| `return` | `admin_url('admin-post.php')`, made `https` whenever `home_url()` is `https` (no query: the API refuses one). Since 1.0.2: behind a proxy that ends TLS, `is_ssl()` is false and `admin_url()` says `http`, which the API refuses for an `https` site (`return_url_not_https`) |
 | `state`, `challenge` | as above |
 | `woo` | `1` when WooCommerce is active, else `0` |
 | `name` | the site title, decoded, at most 80 UTF-16 units; left out when empty |
@@ -97,7 +97,7 @@ Answer 200, with `Cache-Control: no-store`:
 
 ## The widget tag
 
-It must carry the same attributes as the dashboard's snippet, so the install check finds it:
+Printed in `<head>` (since 1.0.2; the footer before), `async`, so it never holds up the page. It must carry the same attributes as the dashboard's snippet, so the install check finds it:
 
 ```html
 <script src="https://ariadnebot.com/widget/loader.js" data-site-key="pk_…" data-api="https://api.ariadnebot.com" async></script>

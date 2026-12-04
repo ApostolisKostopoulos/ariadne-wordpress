@@ -52,15 +52,16 @@ class Ariadne_Widget {
 	}
 
 	/**
-	 * Enqueues {widget}/loader.js in the footer, with no ?ver=.
+	 * Enqueues {widget}/loader.js in <head>, with no ?ver=. The tag is async (see tag()), so
+	 * it never holds up the page, and the chat button starts as early as it can.
 	 */
 	public static function enqueue() {
 		if ( ! self::should_print() ) {
 			return;
 		}
 		$src = get_option( Ariadne_Options::WIDGET_URL ) . '/loader.js';
-		// phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- the loader keeps one stable address; our side caches it for 5 minutes.
-		wp_enqueue_script( self::HANDLE, $src, array(), null, true );
+		// phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion, WordPress.WP.EnqueuedResourceParameters.NotInFooter -- the loader keeps one stable address (our side caches it for 5 minutes); it belongs in <head> and is async.
+		wp_enqueue_script( self::HANDLE, $src, array(), null, false );
 	}
 
 	/**

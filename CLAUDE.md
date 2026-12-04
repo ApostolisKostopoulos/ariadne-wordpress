@@ -9,7 +9,7 @@ Ariadne itself (API, dashboard, widget, site) lives in a separate private reposi
 | Path | What it is |
 |---|---|
 | `ariadne-ai-assistant/` | The plugin, exactly the folder that goes into the zip |
-| `ariadne-ai-assistant/ariadne-ai-assistant.php` | Header (version 1.0.2), the address constants and their filters, `require`s, activation and deactivation |
+| `ariadne-ai-assistant/ariadne-ai-assistant.php` | Header (version 1.0.3), the address constants and their filters, `require`s, activation and deactivation |
 | `ariadne-ai-assistant/includes/class-ariadne-options.php` | Option names, the site key and URL checks, the one-time notices |
 | `ariadne-ai-assistant/includes/class-ariadne-connect.php` | Connect: start (form POST), the return, the server-to-server exchange, Cancel |
 | `ariadne-ai-assistant/includes/class-ariadne-settings.php` | Settings › Ariadne: status, Connect, the on/off switch, Disconnect, a site key field |

@@ -3,7 +3,7 @@ Tags: ai chatbot, chatbot, woocommerce, customer support, live chat
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,9 +77,12 @@ Ariadne's [Terms of service](https://ariadnebot.com/terms/) and [Privacy policy]
 
 == Changelog ==
 
+= 1.0.3 =
+* When your server cannot reach Ariadne at all (a hosting firewall or out-of-date DNS), the settings page now says so, names the address and shows the technical error, instead of only "Connecting didn't finish".
+* When Connect fails for another reason, the settings page shows the answer's HTTP status under the message.
+
 = 1.0.2 =
 * Fixed: "Connect to Ariadne" now works on https sites behind a proxy or CDN that ends HTTPS in front of WordPress (for example Cloudflare). WordPress gave an http return address there, which Ariadne refused, so the site had to be connected with a site key pasted by hand.
-* When your server cannot reach Ariadne at all (a hosting firewall or out-of-date DNS), the settings page now says so, names the address and shows the technical error, instead of only "Connecting didn't finish".
 * A Connect started while signed out of Ariadne now waits 30 minutes instead of 10, enough to create an account and confirm the email.
 * The chat script now loads in the page's <head>, still async, so the chat button shows sooner and never slows the page down.
 
@@ -91,6 +94,9 @@ Ariadne's [Terms of service](https://ariadnebot.com/terms/) and [Privacy policy]
 * First release: Connect with one click, the chat on the front end with the opt-outs for speed plugins, Disconnect, an on/off switch, a site key field for sites that cannot use Connect, and a Greek translation.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+When Connect cannot reach Ariadne from your server, the plugin now tells you why, so your host can fix it.
 
 = 1.0.2 =
 "Connect to Ariadne" works on https sites behind Cloudflare or a similar proxy, and the chat loads earlier on every page.

@@ -196,7 +196,7 @@ ariadne_test_check( 'Loader tag is async', 1 === preg_match( '/\sasync[\s>]/', $
 ariadne_test_check( 'Loader tag carries the site key', false !== strpos( $ariadne_tag, 'data-site-key="pk_abcdefghijklmnopqrstuvwx"' ), $ariadne_tag );
 
 /*
- * 3. A failed exchange says why (1.0.2). On IPhost shared hosting the server could not resolve
+ * 3. A failed exchange says why (1.0.3). On IPhost shared hosting the server could not resolve
  *    api.ariadnebot.com, and the owner only saw "Connecting didn't finish".
  */
 

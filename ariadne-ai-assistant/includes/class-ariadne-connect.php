@@ -151,8 +151,8 @@ class Ariadne_Connect {
 		}
 
 		$result = self::exchange( $code, $pending['verifier'] );
-		if ( null === $result ) {
-			self::back( 'failed' );
+		if ( isset( $result['error'] ) ) {
+			self::back( $result['error'], $result['detail'] );
 		}
 
 		Ariadne_Options::save_connection(
@@ -189,12 +189,14 @@ class Ariadne_Connect {
 	}
 
 	/**
-	 * Swaps the code for the site's details. Returns null on any failure: a network error,
-	 * an answer other than 200, bad JSON, or a value that fails its check.
+	 * Swaps the code for the site's details. On a failure it returns array( 'error' => notice
+	 * code, 'detail' => plain text ): 'unreachable' when this server could not talk to the API at
+	 * all (DNS, firewall, TLS, timeout: the host's side), 'failed' for an answer other than 200,
+	 * bad JSON, or a value that fails its check.
 	 *
 	 * @param string $code     The one-time code.
 	 * @param string $verifier The verifier kept since the start.
-	 * @return array|null
+	 * @return array
 	 */
 	private static function exchange( $code, $verifier ) {
 		$response = wp_remote_post(
@@ -215,12 +217,16 @@ class Ariadne_Connect {
 				),
 			)
 		);
-		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
-			return null;
+		if ( is_wp_error( $response ) ) {
+			return self::failure( 'unreachable', $response->get_error_message() );
+		}
+		$status = (int) wp_remote_retrieve_response_code( $response );
+		if ( 200 !== $status ) {
+			return self::failure( 'failed', 'HTTP ' . $status );
 		}
 		$data = json_decode( wp_remote_retrieve_body( $response ), true );
 		if ( ! is_array( $data ) ) {
-			return null;
+			return self::failure( 'failed', 'HTTP 200, not JSON' );
 		}
 
 		$site_key      = isset( $data['siteKey'] ) ? $data['siteKey'] : null;
@@ -236,7 +242,7 @@ class Ariadne_Connect {
 			|| ! Ariadne_Options::is_allowed_url( $dashboard_url )
 			|| ! is_string( $site_name )
 			|| ! is_bool( $preview_mode ) ) {
-			return null;
+			return self::failure( 'failed', 'HTTP 200, a value failed its check' );
 		}
 
 		return array(
@@ -246,6 +252,20 @@ class Ariadne_Connect {
 			'dashboard_url' => $dashboard_url,
 			'site_name'     => mb_substr( sanitize_text_field( $site_name ), 0, 200 ),
 			'preview_mode'  => $preview_mode,
+		);
+	}
+
+	/**
+	 * A failed exchange, for finish(). The detail is plain text, cut to 200 characters.
+	 *
+	 * @param string $notice Notice code.
+	 * @param string $detail What went wrong, technically.
+	 * @return array
+	 */
+	private static function failure( $notice, $detail ) {
+		return array(
+			'error'  => $notice,
+			'detail' => mb_substr( sanitize_text_field( (string) $detail ), 0, 200 ),
 		);
 	}
 
@@ -277,9 +297,10 @@ class Ariadne_Connect {
 	 * Back to the settings page with a notice, and stop.
 	 *
 	 * @param string $notice Notice code.
+	 * @param string $detail Optional technical detail.
 	 */
-	private static function back( $notice ) {
-		Ariadne_Options::set_notice( $notice );
+	private static function back( $notice, $detail = '' ) {
+		Ariadne_Options::set_notice( $notice, $detail );
 		wp_safe_redirect( Ariadne_Settings::page_url() );
 		exit;
 	}

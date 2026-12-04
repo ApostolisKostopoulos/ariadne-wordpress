@@ -79,6 +79,7 @@ Ariadne's [Terms of service](https://ariadnebot.com/terms/) and [Privacy policy]
 
 = 1.0.2 =
 * Fixed: "Connect to Ariadne" now works on https sites behind a proxy or CDN that ends HTTPS in front of WordPress (for example Cloudflare). WordPress gave an http return address there, which Ariadne refused, so the site had to be connected with a site key pasted by hand.
+* When your server cannot reach Ariadne at all (a hosting firewall or out-of-date DNS), the settings page now says so, names the address and shows the technical error, instead of only "Connecting didn't finish".
 * A Connect started while signed out of Ariadne now waits 30 minutes instead of 10, enough to create an account and confirm the email.
 * The chat script now loads in the page's <head>, still async, so the chat button shows sooner and never slows the page down.
 

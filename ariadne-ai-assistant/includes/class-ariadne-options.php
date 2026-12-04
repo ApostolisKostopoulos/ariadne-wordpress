@@ -130,24 +130,50 @@ class Ariadne_Options {
 	/**
 	 * Leaves a notice for the current user's next view of the settings page.
 	 *
-	 * @param string $code One of the codes Ariadne_Settings::notice_text() knows.
+	 * @param string $code   One of the codes Ariadne_Settings::notice_text() knows.
+	 * @param string $detail Optional technical detail shown under the notice (an error from the
+	 *                       server's connection, an HTTP status), plain text.
 	 */
-	public static function set_notice( $code ) {
-		set_transient( self::notice_key( get_current_user_id() ), $code, 5 * MINUTE_IN_SECONDS );
+	public static function set_notice( $code, $detail = '' ) {
+		set_transient(
+			self::notice_key( get_current_user_id() ),
+			array(
+				'code'   => (string) $code,
+				'detail' => (string) $detail,
+			),
+			5 * MINUTE_IN_SECONDS
+		);
 	}
 
 	/**
 	 * Takes the current user's notice, once.
 	 *
-	 * @return string The notice code, or '' when there is none.
+	 * @return array array( 'code' => string, 'detail' => string ); the code is '' when there is none.
 	 */
 	public static function take_notice() {
-		$key  = self::notice_key( get_current_user_id() );
-		$code = get_transient( $key );
-		if ( false === $code ) {
-			return '';
+		$key    = self::notice_key( get_current_user_id() );
+		$stored = get_transient( $key );
+		$none   = array(
+			'code'   => '',
+			'detail' => '',
+		);
+		if ( false === $stored ) {
+			return $none;
 		}
 		delete_transient( $key );
-		return is_string( $code ) ? $code : '';
+		if ( is_string( $stored ) ) {
+			// A notice left by 1.0.1 or earlier, just before an update.
+			return array(
+				'code'   => $stored,
+				'detail' => '',
+			);
+		}
+		if ( ! is_array( $stored ) || ! isset( $stored['code'] ) || ! is_string( $stored['code'] ) ) {
+			return $none;
+		}
+		return array(
+			'code'   => $stored['code'],
+			'detail' => isset( $stored['detail'] ) && is_string( $stored['detail'] ) ? $stored['detail'] : '',
+		);
 	}
 }

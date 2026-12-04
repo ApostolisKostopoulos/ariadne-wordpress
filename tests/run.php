@@ -195,6 +195,88 @@ $ariadne_tag = 1 === $ariadne_in_head ? $ariadne_tags[0][0] : '';
 ariadne_test_check( 'Loader tag is async', 1 === preg_match( '/\sasync[\s>]/', $ariadne_tag ), $ariadne_tag );
 ariadne_test_check( 'Loader tag carries the site key', false !== strpos( $ariadne_tag, 'data-site-key="pk_abcdefghijklmnopqrstuvwx"' ), $ariadne_tag );
 
+/*
+ * 3. A failed exchange says why (1.0.2). On IPhost shared hosting the server could not resolve
+ *    api.ariadnebot.com, and the owner only saw "Connecting didn't finish".
+ */
+
+/**
+ * Runs Ariadne_Connect::finish() for an administrator with a pending Connect and a valid-looking
+ * code, with the exchange's HTTP answer replaced by $answer, and returns the notice it leaves.
+ *
+ * @param array|WP_Error $answer What wp_remote_post() returns.
+ * @return array The notice, as Ariadne_Options::take_notice() gives it.
+ */
+function ariadne_test_finish_with( $answer ) {
+	$admins = get_users(
+		array(
+			'role'   => 'administrator',
+			'number' => 1,
+			'fields' => 'ID',
+		)
+	);
+	wp_set_current_user( (int) $admins[0] );
+	set_transient(
+		Ariadne_Connect::pending_key( get_current_user_id() ),
+		array(
+			'state'    => 'statestatestatestate',
+			'verifier' => str_repeat( 'v', 64 ),
+		),
+		MINUTE_IN_SECONDS
+	);
+	$_GET['code']  = str_repeat( 'A', 43 );
+	$_GET['state'] = 'statestatestatestate';
+
+	$fake = function () use ( $answer ) {
+		return $answer;
+	};
+	$stop = function ( $location ) {
+		throw new RuntimeException( $location );
+	};
+	add_filter( 'pre_http_request', $fake );
+	add_filter( 'wp_redirect', $stop, 1 );
+	try {
+		Ariadne_Connect::finish();
+	} catch ( RuntimeException $e ) {
+		unset( $e );
+	}
+	remove_filter( 'pre_http_request', $fake );
+	remove_filter( 'wp_redirect', $stop, 1 );
+	unset( $_GET['code'], $_GET['state'] );
+	return Ariadne_Options::take_notice();
+}
+
+$ariadne_notice = ariadne_test_finish_with( new WP_Error( 'http_request_failed', 'cURL error 6: Could not resolve host: api.ariadnebot.com' ) );
+ariadne_test_check( 'No connection to the API: "unreachable" notice', 'unreachable' === $ariadne_notice['code'], wp_json_encode( $ariadne_notice ) );
+ariadne_test_check( 'No connection to the API: the error is kept as detail', false !== strpos( $ariadne_notice['detail'], 'Could not resolve host' ), wp_json_encode( $ariadne_notice ) );
+
+$ariadne_notice = ariadne_test_finish_with(
+	array(
+		'headers'  => array(),
+		'body'     => '<html>Attention Required! | Cloudflare</html>',
+		'response' => array(
+			'code'    => 403,
+			'message' => 'Forbidden',
+		),
+		'cookies'  => array(),
+	)
+);
+ariadne_test_check( 'API answers 403: "failed" notice with "HTTP 403"', 'failed' === $ariadne_notice['code'] && 'HTTP 403' === $ariadne_notice['detail'], wp_json_encode( $ariadne_notice ) );
+
+add_filter(
+	'ariadne_api_url',
+	function () {
+		return ARIADNE_API_URL;
+	},
+	99
+);
+Ariadne_Options::set_notice( 'unreachable', 'cURL error 6: <b>x</b>' );
+ob_start();
+Ariadne_Settings::render();
+$ariadne_page = ob_get_clean();
+ariadne_test_check( 'Settings page names the API host', false !== strpos( $ariadne_page, 'reach Ariadne at api.ariadnebot.com' ), substr( wp_strip_all_tags( $ariadne_page ), 0, 300 ) );
+ariadne_test_check( 'Settings page shows the detail, escaped', false !== strpos( $ariadne_page, 'Details: cURL error 6: &lt;b&gt;x&lt;/b&gt;' ) );
+
 echo "\n" . ( $ariadne_failures ? $ariadne_failures . " failed\n" : "all passed\n" ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CLI output.
 if ( $ariadne_failures ) {
 	exit( 1 );

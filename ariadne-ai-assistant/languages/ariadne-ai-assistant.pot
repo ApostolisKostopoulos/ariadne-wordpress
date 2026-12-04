@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ariadne AI Assistant 1.0.1\n"
-"Report-Msgid-Bugs-To: https://ariadnebot.com/contact/\n"
-"Last-Translator: Ariadne\n"
-"Language-Team: Ariadne\n"
+"Project-Id-Version: Ariadne AI Assistant 1.0.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ariadne-ai-assistant\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-16T20:10:06+00:00\n"
+"POT-Creation-Date: 2026-12-04T14:57:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ariadne-ai-assistant\n"
@@ -40,13 +40,13 @@ msgid "https://ariadnebot.com/"
 msgstr ""
 
 #: includes/class-ariadne-connect.php:66
-#: includes/class-ariadne-connect.php:104
-#: includes/class-ariadne-settings.php:241
+#: includes/class-ariadne-connect.php:124
+#: includes/class-ariadne-settings.php:260
 msgid "Sorry, you are not allowed to do this."
 msgstr ""
 
 #: includes/class-ariadne-settings.php:49
-#: includes/class-ariadne-settings.php:170
+#: includes/class-ariadne-settings.php:189
 msgctxt "settings page title"
 msgid "Ariadne AI Assistant"
 msgstr ""
@@ -67,118 +67,130 @@ msgstr ""
 msgid "Connecting didn't finish. Please try again."
 msgstr ""
 
-#: includes/class-ariadne-settings.php:107
-msgid "This connect link has expired or was already used. Press \"Connect to Ariadne\" again."
-msgstr ""
-
-#: includes/class-ariadne-settings.php:109
-msgid "Connecting was cancelled. Nothing changed."
-msgstr ""
-
+#. translators: %s: the Ariadne API host, for example api.ariadnebot.com
 #: includes/class-ariadne-settings.php:111
-msgid "Disconnected. The assistant no longer shows on your site."
-msgstr ""
-
-#: includes/class-ariadne-settings.php:113
-msgid "Settings saved."
-msgstr ""
-
-#: includes/class-ariadne-settings.php:115
-msgid "Site key saved."
+#, php-format
+msgid "Your site's server couldn't reach Ariadne at %s. Usually your hosting company's firewall or DNS is blocking it. Send this message to your host, or paste the site key by hand under Advanced."
 msgstr ""
 
 #: includes/class-ariadne-settings.php:117
+msgid "This connect link has expired or was already used. Press \"Connect to Ariadne\" again."
+msgstr ""
+
+#: includes/class-ariadne-settings.php:119
+msgid "Connecting was cancelled. Nothing changed."
+msgstr ""
+
+#: includes/class-ariadne-settings.php:121
+msgid "Disconnected. The assistant no longer shows on your site."
+msgstr ""
+
+#: includes/class-ariadne-settings.php:123
+msgid "Settings saved."
+msgstr ""
+
+#: includes/class-ariadne-settings.php:125
+msgid "Site key saved."
+msgstr ""
+
+#: includes/class-ariadne-settings.php:127
 msgid "That doesn't look like a site key. It starts with pk_ followed by 24 letters and digits."
 msgstr ""
 
-#: includes/class-ariadne-settings.php:137
-#: includes/class-ariadne-settings.php:189
+#. translators: %s: a technical error, for example "cURL error 6: Could not resolve host: api.ariadnebot.com" or "HTTP 403"
+#: includes/class-ariadne-settings.php:151
+#, php-format
+msgid "Details: %s"
+msgstr ""
+
+#: includes/class-ariadne-settings.php:156
+#: includes/class-ariadne-settings.php:208
 msgid "Open the Ariadne dashboard"
 msgstr ""
 
-#: includes/class-ariadne-settings.php:173
+#: includes/class-ariadne-settings.php:192
 msgid "Status"
 msgstr ""
 
-#: includes/class-ariadne-settings.php:178
+#: includes/class-ariadne-settings.php:197
 msgid "Connected with a site key you pasted by hand."
 msgstr ""
 
 #. translators: %s: the name of the site in Ariadne.
-#: includes/class-ariadne-settings.php:181
+#: includes/class-ariadne-settings.php:200
 #, php-format
 msgid "Connected to Ariadne as \"%s\"."
 msgstr ""
 
-#: includes/class-ariadne-settings.php:183
+#: includes/class-ariadne-settings.php:202
 msgid "Connected to Ariadne."
 msgstr ""
 
-#: includes/class-ariadne-settings.php:187
+#: includes/class-ariadne-settings.php:206
 msgid "Site key:"
 msgstr ""
 
-#: includes/class-ariadne-settings.php:191
+#: includes/class-ariadne-settings.php:210
 msgid "While preview mode is on in the Ariadne dashboard, only you and your team see the assistant."
 msgstr ""
 
-#: includes/class-ariadne-settings.php:193
+#: includes/class-ariadne-settings.php:212
 msgid "On your site"
 msgstr ""
 
-#: includes/class-ariadne-settings.php:198
+#: includes/class-ariadne-settings.php:217
 msgid "Show the assistant on my site"
 msgstr ""
 
-#: includes/class-ariadne-settings.php:201
+#: includes/class-ariadne-settings.php:220
 msgid "While this is off, the assistant does not show on your site, even for you."
 msgstr ""
 
-#: includes/class-ariadne-settings.php:202
+#: includes/class-ariadne-settings.php:221
 msgid "Save"
 msgstr ""
 
-#: includes/class-ariadne-settings.php:205
-#: includes/class-ariadne-settings.php:208
+#: includes/class-ariadne-settings.php:224
+#: includes/class-ariadne-settings.php:227
 msgid "Disconnect"
 msgstr ""
 
-#: includes/class-ariadne-settings.php:206
+#: includes/class-ariadne-settings.php:225
 msgid "Disconnecting removes the assistant from this site. Your Ariadne account and its data stay as they are."
 msgstr ""
 
-#: includes/class-ariadne-settings.php:211
+#: includes/class-ariadne-settings.php:230
 msgid "Not connected yet."
 msgstr ""
 
-#: includes/class-ariadne-settings.php:212
+#: includes/class-ariadne-settings.php:231
 msgid "Press \"Connect to Ariadne\", log in or create an account, and the assistant appears on your site with no code to copy."
 msgstr ""
 
-#: includes/class-ariadne-settings.php:214
+#: includes/class-ariadne-settings.php:233
 msgid "Connect to Ariadne"
 msgstr ""
 
-#: includes/class-ariadne-settings.php:218
+#: includes/class-ariadne-settings.php:237
 msgid "Advanced"
 msgstr ""
 
-#: includes/class-ariadne-settings.php:220
+#: includes/class-ariadne-settings.php:239
 msgid "Paste a site key by hand"
 msgstr ""
 
-#: includes/class-ariadne-settings.php:221
+#: includes/class-ariadne-settings.php:240
 msgid "Use this only if Connect does not work on your site. Copy the site key from Settings › Site in the Ariadne dashboard."
 msgstr ""
 
-#: includes/class-ariadne-settings.php:224
+#: includes/class-ariadne-settings.php:243
 msgid "Site key"
 msgstr ""
 
-#: includes/class-ariadne-settings.php:227
+#: includes/class-ariadne-settings.php:246
 msgid "Save site key"
 msgstr ""
 
-#: includes/class-ariadne-settings.php:231
+#: includes/class-ariadne-settings.php:250
 msgid "Need help? See how to connect"
 msgstr ""

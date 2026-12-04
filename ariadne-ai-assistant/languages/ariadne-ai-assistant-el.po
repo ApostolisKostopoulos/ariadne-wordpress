@@ -56,6 +56,16 @@ msgstr "Συνδέθηκε με την Ariadne. Ο βοηθός εμφανίζε
 msgid "Connecting didn't finish. Please try again."
 msgstr "Η σύνδεση δεν ολοκληρώθηκε. Δοκίμασε ξανά."
 
+#. translators: %s: the Ariadne API host, for example api.ariadnebot.com
+#, php-format
+msgid "Your site's server couldn't reach Ariadne at %s. Usually your hosting company's firewall or DNS is blocking it. Send this message to your host, or paste the site key by hand under Advanced."
+msgstr "Ο server του site σου δεν μπόρεσε να επικοινωνήσει με την Ariadne στο %s. Συνήθως το εμποδίζει το firewall ή το DNS της εταιρείας φιλοξενίας. Στείλε αυτό το μήνυμα στη φιλοξενία σου ή βάλε το κλειδί site με το χέρι, στο «Για προχωρημένους»."
+
+#. translators: %s: a technical error, for example "cURL error 6: Could not resolve host: api.ariadnebot.com" or "HTTP 403"
+#, php-format
+msgid "Details: %s"
+msgstr "Λεπτομέρειες: %s"
+
 msgid "This connect link has expired or was already used. Press \"Connect to Ariadne\" again."
 msgstr "Αυτός ο σύνδεσμος σύνδεσης έληξε ή έχει ήδη χρησιμοποιηθεί. Πάτα ξανά «Σύνδεση με την Ariadne»."
 

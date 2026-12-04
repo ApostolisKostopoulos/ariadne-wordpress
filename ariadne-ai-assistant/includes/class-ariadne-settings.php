@@ -103,6 +103,16 @@ class Ariadne_Settings {
 				return array( 'success', __( 'Connected to Ariadne. The assistant now shows on your site.', 'ariadne-ai-assistant' ), true );
 			case 'failed':
 				return array( 'error', __( "Connecting didn't finish. Please try again.", 'ariadne-ai-assistant' ), false );
+			case 'unreachable':
+				return array(
+					'error',
+					sprintf(
+						/* translators: %s: the Ariadne API host, for example api.ariadnebot.com */
+						__( "Your site's server couldn't reach Ariadne at %s. Usually your hosting company's firewall or DNS is blocking it. Send this message to your host, or paste the site key by hand under Advanced.", 'ariadne-ai-assistant' ),
+						(string) wp_parse_url( ariadne_api_url(), PHP_URL_HOST )
+					),
+					false,
+				);
 			case 'expired':
 				return array( 'error', __( 'This connect link has expired or was already used. Press "Connect to Ariadne" again.', 'ariadne-ai-assistant' ), false );
 			case 'cancelled':
@@ -122,9 +132,10 @@ class Ariadne_Settings {
 	/**
 	 * Prints this page's notice, if there is one. Notices show on this page only.
 	 *
-	 * @param string $code Notice code.
+	 * @param string $code   Notice code.
+	 * @param string $detail Technical detail, plain text, shown under the notice when not empty.
 	 */
-	private static function render_notice( $code ) {
+	private static function render_notice( $code, $detail = '' ) {
 		$notice = self::notice_text( $code );
 		if ( null === $notice ) {
 			return;
@@ -133,6 +144,14 @@ class Ariadne_Settings {
 		?>
 		<div class="notice notice-<?php echo esc_attr( $kind ); ?>">
 			<p><?php echo esc_html( $text ); ?></p>
+			<?php if ( '' !== $detail ) : ?>
+				<p><code>
+				<?php
+				/* translators: %s: a technical error, for example "cURL error 6: Could not resolve host: api.ariadnebot.com" or "HTTP 403" */
+				echo esc_html( sprintf( __( 'Details: %s', 'ariadne-ai-assistant' ), $detail ) );
+				?>
+				</code></p>
+			<?php endif; ?>
 			<?php if ( $with_button ) : ?>
 				<p><a class="button button-primary" href="<?php echo esc_url( self::dashboard_url() ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Open the Ariadne dashboard', 'ariadne-ai-assistant' ); ?></a></p>
 			<?php endif; ?>
@@ -168,7 +187,7 @@ class Ariadne_Settings {
 		?>
 		<div class="wrap">
 			<h1><?php echo esc_html_x( 'Ariadne AI Assistant', 'settings page title', 'ariadne-ai-assistant' ); ?></h1>
-			<?php self::render_notice( $notice ); ?>
+			<?php self::render_notice( $notice['code'], $notice['detail'] ); ?>
 
 			<h2><?php esc_html_e( 'Status', 'ariadne-ai-assistant' ); ?></h2>
 			<?php if ( $connected ) : ?>

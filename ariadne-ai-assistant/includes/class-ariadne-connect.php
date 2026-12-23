@@ -80,6 +80,9 @@ class Ariadne_Connect {
 			30 * MINUTE_IN_SECONDS
 		);
 
+		// Ariadne reads the products of a new site before the key comes back.
+		set_transient( Ariadne_Shop::CONNECTING, 1, 30 * MINUTE_IN_SECONDS );
+
 		$args = array(
 			'site_url'  => rawurlencode( home_url() ),
 			'return'    => rawurlencode( self::return_url() ),

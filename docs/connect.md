@@ -110,3 +110,7 @@ The install check looks, inside one `<script …>` opening tag, for `loader.js` 
 ```
 
 The extra attributes keep speed plugins from inlining, combining, deferring or delaying the tag: the loader finds its own tag through `document.currentScript`. Even WP Rocket's delayed form (`type="rocketlazyloadscript" data-rocket-src="…/loader.js"`) is still found by the install check.
+
+## Products on Connect (1.1.0)
+
+With `woo=1`, Ariadne reads the shop's products from `/?ariadne=products` while Connect is still running, before the site key is back. So the plugin serves that feed for half an hour after Connect starts (`Ariadne_Shop::CONNECTING`), then for as long as the site is connected.

@@ -24,10 +24,13 @@ function ariadne_uninstall_current_site() {
 		'ariadne_dashboard_url',
 		'ariadne_enabled',
 		'ariadne_source',
+		'ariadne_orders',
 	);
 	foreach ( $options as $name ) {
 		delete_option( $name );
 	}
+
+	delete_transient( 'ariadne_connecting' );
 
 	// Per-user transients: a Connect in progress (10 minutes) and a pending notice (5 minutes).
 	// Only users who can manage options ever get one.

@@ -1,9 +1,9 @@
 === Ariadne AI Assistant ===
 Tags: ai chatbot, chatbot, woocommerce, customer support, live chat
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,9 @@ This plugin adds the Ariadne chat to your WordPress or WooCommerce site and link
 
 * **Connect with one click.** Press "Connect to Ariadne", log in or create an account, and you are back in WordPress with the assistant on your site.
 * **Preview first.** A new Ariadne site starts in preview mode: only you and your team see the assistant until you open it to everyone from the Ariadne dashboard.
-* **Made for shops.** With WooCommerce active, Ariadne knows your site is a shop and looks for your products itself.
+* **Made for shops.** With WooCommerce active, Ariadne reads your products, prices and the stock of each size through this plugin. You do not need a separate feed plugin.
+* **Order status in the chat.** The customer types the order number and email and sees the status, answered by your own shop.
+* **Add to cart from the chat.** Product cards get a button that puts the product in the visitor's cart.
 * **Works with speed plugins.** The chat script carries the opt-out attributes of common caching and optimisation plugins, so they leave it alone.
 * **An off switch.** Hide the assistant from your site at any time, without disconnecting.
 
@@ -57,6 +59,18 @@ A security plugin may block the return to `wp-admin/admin-post.php`; allow it an
 
 Press "Connect to Ariadne" again: you go straight to the Connect page, already signed in.
 
+= Which products does Ariadne read? =
+
+The published ones that visitors can see: name, description, picture, categories, attributes, price, barcode and whether each size is in stock. Never hidden, draft or password-protected products, and never how many pieces you have.
+
+= Is the order status safe? =
+
+The shop answers only when both the order number and the order's email are right, and shows only the status, the date and the tracking number. After a number of wrong tries it stops answering for a while. Turn it on in the Ariadne dashboard, under Behaviour. You can block it completely under Settings › Ariadne.
+
+= My courier plugin keeps the tracking number elsewhere. =
+
+The plugin reads the field that the common shipment tracking plugins share. A developer can add any other with the `ariadne_order_tracking_numbers` filter, which gets the list of numbers and the order.
+
 = What does Disconnect do? =
 
 It removes the assistant from this site and forgets the site key. Your Ariadne account and its data stay as they are.
@@ -72,10 +86,17 @@ This plugin connects your site to Ariadne ([ariadnebot.com](https://ariadnebot.c
 * **When you press "Connect to Ariadne"**, your browser opens the Ariadne dashboard at `ariadnebot.com/admin/connect/wordpress` with your site's address, the address of your `wp-admin/admin-post.php`, your site's title, whether WooCommerce is active, and two random values for this connection only (a state and a challenge). You then log in or create an account there.
 * **When you come back from the dashboard**, your site's server sends the one-time code it received and the matching random verifier to `api.ariadnebot.com`, and gets back your Ariadne site's public site key, the addresses of the Ariadne chat and API, the site's name in Ariadne and its dashboard address. These are saved in your WordPress settings.
 * **On every page of your site's front end** while connected and switched on, your visitors' browsers load the chat script from `ariadnebot.com/widget/loader.js` and talk to `api.ariadnebot.com`. When a visitor opens the chat, it sends the messages they type, the page they are on, their language and device type, and anything they choose to enter in a form in the chat (for example an email address for a booking request). The chat keeps the conversation in the visitor's browser for a few hours so it survives a page change.
+* **On a WooCommerce shop**, from the moment you press "Connect to Ariadne" and while the site is connected, Ariadne's servers read your published products from your site at `/?ariadne=products`, on a schedule. This list holds only what your product pages already show to everyone.
+* **When a customer checks an order in the chat**, the order number and email go from their browser to your own site only. Ariadne is told whether an order was found, not which one.
 
 Ariadne's [Terms of service](https://ariadnebot.com/terms/) and [Privacy policy](https://ariadnebot.com/privacy/) (in Greek: [Όροι χρήσης](https://ariadnebot.com/el/terms/), [Πολιτική απορρήτου](https://ariadnebot.com/el/privacy/)).
 
 == Changelog ==
+
+= 1.1.0 =
+* WooCommerce: Ariadne reads your products, prices and the stock of each size through this plugin, with no separate feed plugin.
+* WooCommerce: customers can see the status of their order in the chat. Turn it on in the Ariadne dashboard.
+* WooCommerce: product cards in the chat can have an add to cart button. Turn it on in the Ariadne dashboard.
 
 = 1.0.3 =
 * When your server cannot reach Ariadne at all (a hosting firewall or out-of-date DNS), the settings page now says so, names the address and shows the technical error, instead of only "Connecting didn't finish".
@@ -94,6 +115,9 @@ Ariadne's [Terms of service](https://ariadnebot.com/terms/) and [Privacy policy]
 * First release: Connect with one click, the chat on the front end with the opt-outs for speed plugins, Disconnect, an on/off switch, a site key field for sites that cannot use Connect, and a Greek translation.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+For WooCommerce shops: products without a feed plugin, order status and add to cart in the chat.
 
 = 1.0.3 =
 When Connect cannot reach Ariadne from your server, the plugin now tells you why, so your host can fix it.

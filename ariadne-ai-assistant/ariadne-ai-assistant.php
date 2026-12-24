@@ -3,7 +3,7 @@
  * Plugin Name:       Ariadne AI Assistant
  * Plugin URI:        https://ariadnebot.com/help/wordpress/
  * Description:       Adds the Ariadne AI assistant to your site and connects it to your Ariadne account with one click, with no code to copy.
- * Version:           1.0.3
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Ariadne
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ARIADNE_VERSION', '1.0.3' );
+define( 'ARIADNE_VERSION', '1.1.0' );
 define( 'ARIADNE_PLUGIN_FILE', __FILE__ );
 define( 'ARIADNE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -37,6 +37,7 @@ define( 'ARIADNE_ALLOWED_HOSTS', array( 'ariadnebot.com', 'api.ariadnebot.com' )
 require_once ARIADNE_PLUGIN_DIR . 'includes/class-ariadne-options.php';
 require_once ARIADNE_PLUGIN_DIR . 'includes/class-ariadne-connect.php';
 require_once ARIADNE_PLUGIN_DIR . 'includes/class-ariadne-settings.php';
+require_once ARIADNE_PLUGIN_DIR . 'includes/class-ariadne-shop.php';
 require_once ARIADNE_PLUGIN_DIR . 'includes/class-ariadne-widget.php';
 
 /**
@@ -110,4 +111,5 @@ register_deactivation_hook( __FILE__, 'ariadne_deactivate' );
 
 Ariadne_Connect::init();
 Ariadne_Settings::init();
+Ariadne_Shop::init();
 Ariadne_Widget::init();

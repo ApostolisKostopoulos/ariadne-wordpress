@@ -21,6 +21,7 @@ class Ariadne_Options {
 	const DASHBOARD_URL = 'ariadne_dashboard_url';
 	const ENABLED       = 'ariadne_enabled';
 	const SOURCE        = 'ariadne_source';
+	const ORDERS        = 'ariadne_orders';
 
 	/** Every option the plugin writes; uninstall.php deletes the same list. */
 	const ALL = array(
@@ -31,6 +32,7 @@ class Ariadne_Options {
 		self::DASHBOARD_URL,
 		self::ENABLED,
 		self::SOURCE,
+		self::ORDERS,
 	);
 
 	/** A site key, as the Ariadne API makes them: pk_ and 24 letters or digits. */
@@ -91,6 +93,16 @@ class Ariadne_Options {
 	 */
 	public static function is_enabled() {
 		return '0' !== (string) get_option( self::ENABLED, '1' );
+	}
+
+	/**
+	 * Whether the chat may check orders in this shop (on unless switched off). The owner also
+	 * turns the order check on in the Ariadne dashboard, where it starts off.
+	 *
+	 * @return bool
+	 */
+	public static function orders_enabled() {
+		return '0' !== (string) get_option( self::ORDERS, '1' );
 	}
 
 	/**

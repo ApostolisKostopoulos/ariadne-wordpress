@@ -277,6 +277,43 @@ $ariadne_page = ob_get_clean();
 ariadne_test_check( 'Settings page names the API host', false !== strpos( $ariadne_page, 'reach Ariadne at api.ariadnebot.com' ), substr( wp_strip_all_tags( $ariadne_page ), 0, 300 ) );
 ariadne_test_check( 'Settings page shows the detail, escaped', false !== strpos( $ariadne_page, 'Details: cURL error 6: &lt;b&gt;x&lt;/b&gt;' ) );
 
+/*
+ * The WooCommerce side. Needs WooCommerce and tests/seed-shop.php; skipped without them.
+ */
+$ariadne_lamp_id = Ariadne_Shop::has_shop() ? wc_get_product_id_by_sku( 'LAMP-1' ) : 0;
+if ( ! $ariadne_lamp_id ) {
+	echo "skip  WooCommerce checks (no WooCommerce, or tests/seed-shop.php has not run)\n";
+} else {
+	$ariadne_list = Ariadne_Shop::products( 1 );
+	$ariadne_rows = array_column( $ariadne_list['items'], null, 'sku' );
+	ariadne_test_check( 'Feed: the price in cents and the category path', '124990' === $ariadne_rows['LAMP-1']['prices']['price'] && array( 'Φωτισμός', 'Επιτραπέζια' ) === $ariadne_rows['LAMP-1']['category_path'], wp_json_encode( $ariadne_rows['LAMP-1'] ) );
+	ariadne_test_check( 'Feed: no hidden product', ! isset( $ariadne_rows['HIDDEN-1'] ) );
+	ariadne_test_check( 'Feed: the stock of each size', array( true, false, true ) === array_column( $ariadne_rows['SHIRT']['variations'], 'is_in_stock' ), wp_json_encode( $ariadne_rows['SHIRT'] ) );
+
+	$ariadne_orders = wc_get_orders(
+		array(
+			'billing_email' => 'maria@example.com',
+			'limit'         => 1,
+		)
+	);
+	$ariadne_number = $ariadne_orders ? (string) $ariadne_orders[0]->get_id() : '0';
+	$ariadne_from   = 'test-' . wp_generate_password( 12, false );
+	$ariadne_keys   = array( 'ariadne_on_' . md5( $ariadne_number ), 'ariadne_oa_' . md5( $ariadne_from ) );
+	array_map( 'delete_transient', $ariadne_keys );
+	$ariadne_answer = Ariadne_Shop::check_order( '#' . $ariadne_number, ' Maria@Example.com ', $ariadne_from );
+	ariadne_test_check( 'Order: found with its status and voucher', ! empty( $ariadne_answer['found'] ) && 'processing' === $ariadne_answer['status'] && array( '7012345678' ) === $ariadne_answer['tracking'], wp_json_encode( $ariadne_answer ) );
+	ariadne_test_check( 'Order: the answer holds nothing else', array( 'found', 'status', 'label', 'date', 'tracking' ) === array_keys( $ariadne_answer ) );
+	$ariadne_miss = array( 'found' => false );
+	ariadne_test_check( 'Order: a wrong email and a wrong number look the same', Ariadne_Shop::check_order( $ariadne_number, 'other@example.com', $ariadne_from ) === $ariadne_miss && Ariadne_Shop::check_order( '99999999', 'maria@example.com', $ariadne_from ) === $ariadne_miss );
+	for ( $ariadne_try = 0; $ariadne_try < Ariadne_Shop::FAILS_PER_NUMBER; $ariadne_try++ ) {
+		$ariadne_answer = Ariadne_Shop::check_order( $ariadne_number, 'guess' . $ariadne_try . '@example.com', $ariadne_from );
+	}
+	$ariadne_answer = Ariadne_Shop::check_order( $ariadne_number, 'maria@example.com', $ariadne_from );
+	ariadne_test_check( 'Order: guessing emails for one number is stopped', array( 'error' => 'busy' ) === $ariadne_answer, wp_json_encode( $ariadne_answer ) );
+	array_map( 'delete_transient', $ariadne_keys );
+	delete_transient( 'ariadne_on_' . md5( '99999999' ) );
+}
+
 echo "\n" . ( $ariadne_failures ? $ariadne_failures . " failed\n" : "all passed\n" ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CLI output.
 if ( $ariadne_failures ) {
 	exit( 1 );

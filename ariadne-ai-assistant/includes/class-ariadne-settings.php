@@ -218,6 +218,17 @@ class Ariadne_Settings {
 						</label>
 					</p>
 					<p class="description"><?php esc_html_e( 'While this is off, the assistant does not show on your site, even for you.', 'ariadne-ai-assistant' ); ?></p>
+					<?php if ( Ariadne_Shop::has_shop() ) : ?>
+						<h2><?php esc_html_e( 'Your shop', 'ariadne-ai-assistant' ); ?></h2>
+						<p><?php esc_html_e( 'Ariadne reads your products, prices and stock straight from WooCommerce through this plugin. You do not need a separate feed plugin.', 'ariadne-ai-assistant' ); ?></p>
+						<p>
+							<label>
+								<input type="checkbox" name="ariadne_orders" value="1" <?php checked( Ariadne_Options::orders_enabled() ); ?>>
+								<?php esc_html_e( 'Allow the chat to show the status of an order', 'ariadne-ai-assistant' ); ?>
+							</label>
+						</p>
+						<p class="description"><?php esc_html_e( 'The customer types the order number and the email of the order, and sees only its status, date and tracking number. What they type goes to your shop, not to Ariadne. You also turn it on in the Ariadne dashboard, under Behaviour.', 'ariadne-ai-assistant' ); ?></p>
+					<?php endif; ?>
 					<?php submit_button( __( 'Save', 'ariadne-ai-assistant' ), 'secondary', 'ariadne_save' ); ?>
 				</form>
 
@@ -280,6 +291,10 @@ class Ariadne_Settings {
 		check_admin_referer( self::SAVE_ACTION, self::SAVE_ACTION . '_nonce' );
 		$enabled = isset( $_POST['ariadne_enabled'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['ariadne_enabled'] ) );
 		update_option( Ariadne_Options::ENABLED, $enabled ? '1' : '0' );
+		if ( Ariadne_Shop::has_shop() ) {
+			$orders = isset( $_POST['ariadne_orders'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['ariadne_orders'] ) );
+			update_option( Ariadne_Options::ORDERS, $orders ? '1' : '0' );
+		}
 		self::back( 'saved' );
 	}
 

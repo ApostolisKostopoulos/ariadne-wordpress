@@ -151,3 +151,15 @@ msgstr "Αποθήκευση κλειδιού"
 
 msgid "Need help? See how to connect"
 msgstr "Χρειάζεσαι βοήθεια; Δες πώς γίνεται η σύνδεση"
+
+msgid "Your shop"
+msgstr "Το κατάστημά σου"
+
+msgid "Ariadne reads your products, prices and stock straight from WooCommerce through this plugin. You do not need a separate feed plugin."
+msgstr "Η Ariadne διαβάζει τα προϊόντα, τις τιμές και το απόθεμα κατευθείαν από το WooCommerce, μέσα από αυτό το πρόσθετο. Δεν χρειάζεσαι άλλο πρόσθετο για feed."
+
+msgid "Allow the chat to show the status of an order"
+msgstr "Να δείχνει η συνομιλία πού βρίσκεται μια παραγγελία"
+
+msgid "The customer types the order number and the email of the order, and sees only its status, date and tracking number. What they type goes to your shop, not to Ariadne. You also turn it on in the Ariadne dashboard, under Behaviour."
+msgstr "Ο πελάτης γράφει τον αριθμό και το email της παραγγελίας και βλέπει μόνο το στάδιο, την ημερομηνία και τον αριθμό αποστολής. Ό,τι γράψει πάει στο κατάστημά σου και όχι στην Ariadne. Άνοιξέ το και στον πίνακα της Ariadne, στη Συμπεριφορά."

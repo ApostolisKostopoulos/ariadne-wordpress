@@ -87,6 +87,13 @@ class Ariadne_Widget {
 			esc_attr( (string) get_option( Ariadne_Options::SITE_KEY ) ),
 			esc_attr( (string) get_option( Ariadne_Options::API_URL ) )
 		);
+		if ( Ariadne_Shop::has_shop() ) {
+			// Where the chat's cart button and order check find this shop.
+			$attributes .= sprintf( ' data-shop="%s" data-cart="%s"', esc_url( rest_url() ), esc_url( wc_get_cart_url() ) );
+			if ( Ariadne_Shop::orders_on() ) {
+				$attributes .= sprintf( ' data-orders="%s"', esc_url( home_url( '/?ariadne=order' ) ) );
+			}
+		}
 		return substr( $tag, 0, $at ) . $attributes . substr( $tag, $at );
 	}
 }

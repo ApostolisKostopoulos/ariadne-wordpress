@@ -1,0 +1,25 @@
+Ariadne AI Assistant: every version
+
+= 1.1.1 =
+* The readme says more exactly what the plugin sends to Ariadne and when. No change in how the plugin works.
+
+= 1.1.0 =
+* WooCommerce: Ariadne reads your products, prices and the stock of each size through this plugin, with no separate feed plugin.
+* WooCommerce: customers can see the status of their order in the chat. Turn it on in the Ariadne dashboard.
+* WooCommerce: product cards in the chat can have an add to cart button. Turn it on in the Ariadne dashboard.
+
+= 1.0.3 =
+* When your server cannot reach Ariadne at all (a hosting firewall or out-of-date DNS), the settings page now says so, names the address and shows the technical error, instead of only "Connecting didn't finish".
+* When Connect fails for another reason, the settings page shows the answer's HTTP status under the message.
+
+= 1.0.2 =
+* Fixed: "Connect to Ariadne" now works on https sites behind a proxy or CDN that ends HTTPS in front of WordPress (for example Cloudflare). WordPress gave an http return address there, which Ariadne refused, so the site had to be connected with a site key pasted by hand.
+* A Connect started while signed out of Ariadne now waits 30 minutes instead of 10, enough to create an account and confirm the email.
+* The chat script now loads in the page's <head>, still async, so the chat button shows sooner and never slows the page down.
+
+= 1.0.1 =
+* The plugin is now called "Ariadne AI Assistant" (wordpress.org does not allow "WordPress" in a plugin's name).
+* The hint under "Paste a site key by hand" now points to Settings › Site in the Ariadne dashboard, where the key has its copy button.
+
+= 1.0.0 =
+* First release: Connect with one click, the chat on the front end with the opt-outs for speed plugins, Disconnect, an on/off switch, a site key field for sites that cannot use Connect, and a Greek translation.

@@ -9,19 +9,20 @@ Ariadne itself (API, dashboard, widget, site) lives in a separate private reposi
 | Path | What it is |
 |---|---|
 | `ariadne-ai-assistant/` | The plugin, exactly the folder that goes into the zip |
-| `ariadne-ai-assistant/ariadne-ai-assistant.php` | Header (version 1.1.0), the address constants and their filters, `require`s, activation and deactivation |
+| `ariadne-ai-assistant/ariadne-ai-assistant.php` | Header (version 1.1.1), the address constants and their filters, `require`s, activation and deactivation |
 | `ariadne-ai-assistant/includes/class-ariadne-options.php` | Option names, the site key and URL checks, the one-time notices |
 | `ariadne-ai-assistant/includes/class-ariadne-connect.php` | Connect: start (form POST), the return, the server-to-server exchange, Cancel |
 | `ariadne-ai-assistant/includes/class-ariadne-settings.php` | Settings › Ariadne: status, Connect, the on/off switch, Disconnect, a site key field |
 | `ariadne-ai-assistant/includes/class-ariadne-shop.php` | WooCommerce: the product feed (`/?ariadne=products`) and the order check (`/?ariadne=order`) |
 | `ariadne-ai-assistant/includes/class-ariadne-widget.php` | The loader tag on the front end (`script_loader_tag`) |
 | `ariadne-ai-assistant/uninstall.php` | Deletes every `ariadne_*` option and transient |
-| `ariadne-ai-assistant/readme.txt` | The wordpress.org readme, with the required "External services" section |
+| `ariadne-ai-assistant/readme.txt`, `changelog.txt` | The wordpress.org readme (under 10 KB), with the required "External services" section; older versions' changes |
 | `ariadne-ai-assistant/languages/` | `.pot`, Greek `-el.po`; the `.mo` is built, never committed |
 | `docs/connect.md` | The parts of the Connect contract the plugin needs |
+| `docs/listing-el.md` | The Greek of the readme, for translate.wordpress.org; changes together with `readme.txt` |
 | `tests/run.php` | Checks that need WordPress (Connect return address, loader in `<head>`), run with `wp eval-file`; not in the zip |
 | `tests/seed-shop.php` | Test products and an order for the local WooCommerce, run the same way |
-| `.wordpress-org/` | wordpress.org icon and banner PNGs (not in the zip); sources in `assets-src/`, rendered by `bin/render-assets.mjs` |
+| `.wordpress-org/` | wordpress.org icon, banner and screenshots (not in the zip); icon and banner sources in `assets-src/`, rendered by `bin/render-assets.mjs` |
 | `bin/build-mo.sh`, `bin/build-zip.sh` | The `.mo` files (`msgfmt`) and `dist/ariadne-ai-assistant.zip` |
 | `docker-compose.yml`, `dev/mu-plugins/` | Local WordPress on `http://localhost:8080`, pointed at a local Ariadne |
 | `.github/workflows/ci.yml` | `php -l` on PHP 7.4 and 8.3, Plugin Check, the zip build |
@@ -51,11 +52,11 @@ Owners download the plugin only from `https://ariadnebot.com/downloads/ariadne-a
 - **Greek.** Every string has a Greek translation in `languages/ariadne-ai-assistant-el.po`, written natively for a Greek shop owner: εσύ, no «—», no «·», and Ariadne is feminine («με την Ariadne», «τον πίνακα της Ariadne»). After changing strings: regenerate the `.pot` (`wp i18n make-pot`, see the README), add the Greek, check with `msgcmp languages/ariadne-ai-assistant-el.po languages/ariadne-ai-assistant.pot`.
 - **Free tools only.** No paid libraries, fonts, icons or services. Check the licence of every GitHub Action and pin third-party ones to a commit.
 - **No secrets in logs.** `PAGES_DEPLOY_HOOK` is an address that starts a site build: never print it, never `curl -v`. The wordpress.org SVN secrets are the owner's; Claude never handles them.
-- **A release** bumps the version in three places (header `Version`, `ARIADNE_VERSION`, readme `Stable tag`; `release.yml` refuses a tag that does not match all three), adds a changelog entry, then pushes the tag `vX.Y.Z`.
+- **A release** bumps the version in three places (header `Version`, `ARIADNE_VERSION`, readme `Stable tag`; `release.yml` refuses a tag that does not match all three), adds a changelog entry (`readme.txt` for the newest, `changelog.txt` for all), then pushes the tag `vX.Y.Z`.
 
 ## Checks
 
 - `php -l`: `docker run --rm -v "$PWD:/app" -w /app php:7.4-cli sh -c 'find . -path ./.git -prune -o -name "*.php" -print0 | xargs -0 -n1 php -l'` (and `php:8.3-cli`).
-- Plugin Check on the local WordPress: `docker compose run --rm cli wp plugin install plugin-check --activate`, then `docker compose run --rm cli wp plugin check ariadne-ai-assistant`. One known warning: "WordPress" in the plugin name (see the README).
+- Plugin Check on the local WordPress: `docker compose run --rm cli wp plugin install plugin-check --activate`, then `docker compose run --rm cli wp plugin check ariadne-ai-assistant`. It reports nothing on 1.1.1.
 - The WordPress checks: `docker compose run --rm cli wp eval-file /tests/run.php` (Git Bash: `MSYS_NO_PATHCONV=1` first).
 - The zip: `bin/build-zip.sh`.

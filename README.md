@@ -65,7 +65,7 @@ docker compose run --rm cli wp eval-file /tests/run.php
 - The page is made from `ariadne-ai-assistant/readme.txt` (English, under 10 KB; older changes live in `changelog.txt`) and the pictures in `.wordpress-org/`: icon, banner and `screenshot-1` to `-4`, with a `-el` copy of each screenshot for the Greek directory. Their captions are the readme's Screenshots list, in the same order.
 - The Greek text is [docs/listing-el.md](docs/listing-el.md). It goes in by hand on translate.wordpress.org after the approval.
 - The screenshots show a made-up shop with drawn products. The chat in them is the real widget with prepared answers.
-- **Before submitting**, add a `Contributors:` line under the readme's title with the wordpress.org username that will own the listing. An account with an `@ariadnebot.com` address is safer: the review team says an official plugin sent from a Gmail address is likely to be questioned.
+- The listing belongs to the wordpress.org account `ariadnebot` (info@ariadnebot.com), the readme's `Contributors`. The review team writes to that address: it must be read by a person and send no automatic replies.
 - **First publish.** The approval gives an empty SVN folder. Add the `SVN_USERNAME` and `SVN_PASSWORD` secrets, then run the last release's workflow again (Actions › Release › Re-run all jobs): its wordpress.org job puts the plugin and the pictures there.
 - When the listing is live, the site's help page says so with `WORDPRESS_ORG_LISTED` (in the Ariadne repository).
 

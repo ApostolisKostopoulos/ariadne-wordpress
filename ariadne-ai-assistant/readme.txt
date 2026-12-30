@@ -1,4 +1,5 @@
 === Ariadne AI Assistant ===
+Contributors: ariadnebot
 Tags: ai chatbot, chatbot, woocommerce, customer support, live chat
 Requires at least: 6.0
 Tested up to: 7.2
